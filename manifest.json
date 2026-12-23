@@ -1,0 +1,25 @@
+{
+  "name": "DocTrack — Document Tracker",
+  "short_name": "DocTrack",
+  "description": "Track documents from draft to done — saved locally.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%234f46e5'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' d='M68 48h40l36 36v60a12 12 0 0 1-12 12H68a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12zm40 0v36h36M80 108h32m-32 24h24'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%234f46e5'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round' stroke-linejoin='round' d='M180 128h108l96 96v160a32 32 0 0 1-32 32H180a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32zm108 0v96h96M212 288h88m-88 64h64'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
