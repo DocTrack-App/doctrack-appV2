@@ -290,7 +290,6 @@
               <th class="px-5 py-3.5">Document</th>
               <th class="px-4 py-3.5">Category</th>
               <th class="px-4 py-3.5">Status</th>
-              <th class="px-4 py-3.5">Owner / Next</th>
               <th class="px-4 py-3.5">Due Date</th>
               <th class="px-4 py-3.5">Location</th>
               <th class="px-5 py-3.5 text-right">Actions</th>
@@ -350,13 +349,6 @@
             </select>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="docOwnerInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Owner / Who's Next</label>
-            <input id="docOwnerInput" type="text" autocomplete="off"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
-          </div>
           <div>
             <label for="docDueDateInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Due Date</label>
             <input id="docDueDateInput" type="date"
@@ -540,7 +532,7 @@
           if (currentStatusFilter !== 'All' && status !== currentStatusFilter) return false;
           if (currentCategoryFilter !== 'All' && (doc.category || '').trim() !== currentCategoryFilter) return false;
           if (q) {
-            const haystack = `${doc.name} ${doc.owner} ${doc.category} ${doc.notes} ${doc.link}`.toLowerCase();
+            const haystack = `${doc.name} ${doc.category} ${doc.notes} ${doc.link}`.toLowerCase();
             if (!haystack.includes(q)) return false;
           }
           return true;
@@ -818,7 +810,6 @@
         el('docNameInput').value = doc.name;
         el('docCategoryInput').value = doc.category || '';
         el('docStatusInput').value = normalizeStatus(doc.status);
-        el('docOwnerInput').value = doc.owner || '';
         el('docDueDateInput').value = doc.dueDate || '';
         el('docLinkInput').value = doc.link || '';
         el('docNotesInput').value = doc.notes || '';
@@ -863,7 +854,6 @@
           name: el('docNameInput').value.trim(),
           category: el('docCategoryInput').value.trim(),
           status: normalizeStatus(el('docStatusInput').value),
-          owner: el('docOwnerInput').value.trim(),
           dueDate: el('docDueDateInput').value,
           link: el('docLinkInput').value.trim(),
           notes: el('docNotesInput').value.trim(),
@@ -953,9 +943,9 @@
       });
 
       el('exportCsvBtn').addEventListener('click', () => {
-        const headers = ['Name', 'Category', 'Status', 'Owner', 'Due Date', 'Link', 'Notes'];
+        const headers = ['Name', 'Category', 'Status', 'Due Date', 'Link', 'Notes'];
         const rows = documents.map((d) =>
-          [d.name, d.category, normalizeStatus(d.status), d.owner, d.dueDate, d.link, d.notes]
+          [d.name, d.category, normalizeStatus(d.status), d.dueDate, d.link, d.notes]
             .map((val) => `"${String(val ?? '').replace(/"/g, '""')}"`)
             .join(',')
         );
