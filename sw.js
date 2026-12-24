@@ -1,4 +1,4 @@
-const CACHE_NAME = 'doctrack-v4';
+const CACHE_NAME = 'doctrack-v5';
 const APP_SHELL = [
   './',
   './index.html',
